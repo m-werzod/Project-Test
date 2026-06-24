@@ -61,14 +61,13 @@ export function QueueToolbar() {
       {/* Status chips — horizontally scrollable on mobile */}
       <div
         className="no-scrollbar -mx-4 flex items-center gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0"
-        role="tablist"
+        role="group"
         aria-label="Фильтр по статусу"
       >
         {STATUS_CHIPS.map((chip) => (
           <Chip
             key={chip.value}
-            role="tab"
-            aria-selected={filters.status === chip.value}
+            aria-pressed={filters.status === chip.value}
             active={filters.status === chip.value}
             onClick={() => setStatusFilter(chip.value)}
             className="shrink-0"

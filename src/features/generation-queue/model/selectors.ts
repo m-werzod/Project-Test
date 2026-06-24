@@ -1,6 +1,6 @@
 import type { GenerationTask, TaskStatus } from "@/entities/generation-task";
 import { MAX_CONCURRENT } from "./constants";
-import type { QueueState, QueueSummary, SortOrder } from "./types";
+import type { QueueFilters, QueueSummary, SortOrder } from "./types";
 
 export interface StatusCounts {
   total: number;
@@ -115,11 +115,14 @@ function compareTasks(a: GenerationTask, b: GenerationTask, sort: SortOrder): nu
  * Tasks visible under the current filters: status chip + type facet + prompt
  * search, then sorted. Pure and side-effect free.
  */
-export function selectVisibleTasks(state: QueueState): GenerationTask[] {
-  const { status, type, sort, search } = state.filters;
+export function selectVisibleTasks(
+  tasks: readonly GenerationTask[],
+  filters: QueueFilters,
+): GenerationTask[] {
+  const { status, type, sort, search } = filters;
   const query = search.trim().toLowerCase();
 
-  const filtered = state.tasks.filter((task) => {
+  const filtered = tasks.filter((task) => {
     if (status !== "all" && task.status !== status) return false;
     if (type !== "all" && task.type !== type) return false;
     if (query) {
@@ -133,7 +136,5 @@ export function selectVisibleTasks(state: QueueState): GenerationTask[] {
 }
 
 /** Whether any filter/search is narrowing the list (drives empty-state copy). */
-export const hasActiveFilters = (state: QueueState): boolean =>
-  state.filters.status !== "all" ||
-  state.filters.type !== "all" ||
-  state.filters.search.trim().length > 0;
+export const hasActiveFilters = (filters: QueueFilters): boolean =>
+  filters.status !== "all" || filters.type !== "all" || filters.search.trim().length > 0;

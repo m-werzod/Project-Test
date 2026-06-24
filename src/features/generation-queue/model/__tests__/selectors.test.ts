@@ -7,16 +7,11 @@ import {
   selectSummary,
   selectVisibleTasks,
 } from "../selectors";
-import { initialQueueState } from "../queueReducer";
-import type { QueueFilters, QueueState } from "../types";
+import { DEFAULT_FILTERS } from "../types";
+import type { QueueFilters } from "../types";
 import { makeTask } from "./factories";
 
-const withFilters = (tasks: ReturnType<typeof makeTask>[], filters: Partial<QueueFilters>): QueueState => ({
-  ...initialQueueState,
-  phase: "ready",
-  tasks,
-  filters: { ...initialQueueState.filters, ...filters },
-});
+const filtersWith = (over: Partial<QueueFilters>): QueueFilters => ({ ...DEFAULT_FILTERS, ...over });
 
 describe("selectors — counts & summary", () => {
   it("selectCounts tallies every status", () => {
@@ -83,27 +78,27 @@ describe("selectors — filter, search & sort", () => {
   ];
 
   it("filters by status", () => {
-    const ids = selectVisibleTasks(withFilters(tasks, { status: "running" })).map((t) => t.id);
+    const ids = selectVisibleTasks(tasks, filtersWith({ status: "running" })).map((t) => t.id);
     expect(ids).toEqual(["mid"]);
   });
 
   it("filters by type", () => {
-    const ids = selectVisibleTasks(withFilters(tasks, { type: "text" })).map((t) => t.id);
+    const ids = selectVisibleTasks(tasks, filtersWith({ type: "text" })).map((t) => t.id);
     expect(ids).toEqual(["new"]);
   });
 
   it("searches the prompt case-insensitively", () => {
-    const ids = selectVisibleTasks(withFilters(tasks, { search: "ЗАКАТ" })).map((t) => t.id);
+    const ids = selectVisibleTasks(tasks, filtersWith({ search: "ЗАКАТ" })).map((t) => t.id);
     expect(ids).toEqual(["old"]);
   });
 
   it("sorts newest-first and oldest-first", () => {
-    expect(selectVisibleTasks(withFilters(tasks, { sort: "newest" })).map((t) => t.id)).toEqual([
+    expect(selectVisibleTasks(tasks, filtersWith({ sort: "newest" })).map((t) => t.id)).toEqual([
       "new",
       "mid",
       "old",
     ]);
-    expect(selectVisibleTasks(withFilters(tasks, { sort: "oldest" })).map((t) => t.id)).toEqual([
+    expect(selectVisibleTasks(tasks, filtersWith({ sort: "oldest" })).map((t) => t.id)).toEqual([
       "old",
       "mid",
       "new",

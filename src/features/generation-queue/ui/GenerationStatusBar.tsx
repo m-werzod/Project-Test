@@ -164,7 +164,7 @@ function ExpandedCard({
           </div>
         </div>
         <div className="flex shrink-0 items-center gap-1.5">
-          <span className="font-mono text-sm font-semibold tabular-nums text-foreground">
+          <span className="min-w-[2.75rem] text-right font-mono text-sm font-semibold tabular-nums text-foreground">
             {percent}%
           </span>
           <button

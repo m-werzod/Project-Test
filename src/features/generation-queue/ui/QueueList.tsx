@@ -31,6 +31,13 @@ export function QueueList() {
     [actions, copy],
   );
 
+  // Memoized so unrelated re-renders (and ticks while idle) don't re-sort.
+  const visible = useMemo(
+    () => selectVisibleTasks(state.tasks, state.filters),
+    [state.tasks, state.filters],
+  );
+  const positions = useMemo(() => selectQueuePositions(state.tasks), [state.tasks]);
+
   const resetFilters = () => {
     actions.setStatusFilter("all");
     actions.setTypeFilter("all");
@@ -40,8 +47,6 @@ export function QueueList() {
   if (state.phase === "loading") return <LoadingState />;
   if (state.phase === "error") return <ErrorState onRetry={actions.reload} />;
 
-  const visible = selectVisibleTasks(state);
-  const positions = selectQueuePositions(state.tasks);
   const cleared = state.recentlyCleared;
 
   return (
@@ -83,7 +88,7 @@ export function QueueList() {
 
       {visible.length === 0 ? (
         <EmptyState
-          variant={hasActiveFilters(state) ? "filtered" : "empty"}
+          variant={hasActiveFilters(state.filters) ? "filtered" : "empty"}
           onReset={resetFilters}
           onCreate={actions.addRandomTask}
         />
