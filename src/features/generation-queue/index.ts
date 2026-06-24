@@ -8,6 +8,9 @@ export { QueueStats } from "./ui/QueueStats";
 export { QueueToolbar } from "./ui/QueueToolbar";
 export { QueueList } from "./ui/QueueList";
 
+// ── Global floating status bar (mounted at app level) ───────────────────────
+export { GenerationStatusBar } from "./ui/GenerationStatusBar";
+
 // ── Types ───────────────────────────────────────────────────────────────────
 export type {
   QueueState,
