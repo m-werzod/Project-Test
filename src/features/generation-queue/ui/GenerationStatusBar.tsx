@@ -12,6 +12,8 @@ import { ProgressBar } from "./ProgressBar";
 
 const QUEUE_PATH = "/queue";
 const MINI_LIST_LIMIT = 3;
+/** Routes where the floating bar is suppressed (redundant or chrome-less). */
+const HIDDEN_PATHS = new Set([QUEUE_PATH, "/auth"]);
 
 const generationsWord = (n: number): string =>
   pluralize(n, ["генерация", "генерации", "генераций"]);
@@ -31,7 +33,7 @@ export function GenerationStatusBar() {
   const summary = useMemo(() => selectSummary(tasks), [tasks]);
   const active = useMemo(() => selectActiveTasks(tasks), [tasks]);
 
-  const visible = phase === "ready" && summary.activeCount > 0 && pathname !== QUEUE_PATH;
+  const visible = phase === "ready" && summary.activeCount > 0 && !HIDDEN_PATHS.has(pathname);
 
   // Reset to the expanded view once the bar goes away, so it re-appears open.
   useEffect(() => {
