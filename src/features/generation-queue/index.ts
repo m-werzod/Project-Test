@@ -2,6 +2,12 @@
 export { QueueProvider } from "./model/QueueProvider";
 export { useQueue, useQueueState, useQueueActions } from "./model/useQueue";
 
+// ── Screen sections (composed by the widget) ────────────────────────────────
+export { QueueHeader } from "./ui/QueueHeader";
+export { QueueStats } from "./ui/QueueStats";
+export { QueueToolbar } from "./ui/QueueToolbar";
+export { QueueList } from "./ui/QueueList";
+
 // ── Types ───────────────────────────────────────────────────────────────────
 export type {
   QueueState,

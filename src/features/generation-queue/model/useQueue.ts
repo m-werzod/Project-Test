@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { QueueActionsContext, QueueStateContext } from "./QueueProvider";
+import { QueueActionsContext, QueueStateContext } from "./context";
 import type { QueueActions, QueueState } from "./types";
 
 /**

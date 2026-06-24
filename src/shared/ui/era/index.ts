@@ -15,3 +15,5 @@ export type { SegmentedItemProps } from "./SegmentedToolbar"
 
 export { AttachmentButton } from "./AttachmentButton"
 export type { AttachmentButtonProps } from "./AttachmentButton"
+
+export { ModelGlyph, getModelIcon, CreditTag } from "./ModelGlyph"

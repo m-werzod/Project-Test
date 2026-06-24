@@ -354,6 +354,12 @@
   50% { opacity: 1; }
 }
 
+/* Moving sheen used by the generation-queue progress bars */
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
 .animate-fade-in-up {
   animation: fadeInUp 0.35s ease-out both;
 }

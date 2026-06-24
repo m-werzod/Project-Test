@@ -1,5 +1,4 @@
 import {
-  createContext,
   useCallback,
   useEffect,
   useMemo,
@@ -13,14 +12,12 @@ import {
   STORAGE_WRITE_DEBOUNCE_MS,
   UNDO_WINDOW_MS,
 } from "./constants";
+import { QueueActionsContext, QueueStateContext } from "./context";
 import { createGenerationTask } from "../lib/createTask";
 import { loadPersistedTasks, savePersistedTasks } from "./persistence";
 import { createQueueEngine, type QueueEngine } from "./queueEngine";
 import { initialQueueState, queueReducer } from "./queueReducer";
-import type { QueueActions, QueueState } from "./types";
-
-export const QueueStateContext = createContext<QueueState | null>(null);
-export const QueueActionsContext = createContext<QueueActions | null>(null);
+import type { QueueActions } from "./types";
 
 /** Read `?failInit=1` once to let the error state be demoed deterministically. */
 function shouldForceInitError(): boolean {
